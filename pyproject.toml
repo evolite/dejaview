@@ -1,0 +1,45 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "dejaview"
+dynamic = ["version"]
+description = "Find duplicate videos and images even after re-encoding, resizing, trimming or renaming"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.10"
+dependencies = []
+keywords = ["duplicates", "perceptual-hash", "phash", "stash", "video"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Environment :: Console",
+    "Programming Language :: Python :: 3",
+    "Topic :: Multimedia :: Video",
+]
+
+[project.optional-dependencies]
+images = ["pillow>=10"]
+dev = ["pytest>=8", "ruff>=0.6", "pillow>=10"]
+
+[project.scripts]
+dejaview = "dejaview.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/evolite/dejaview"
+Issues = "https://github.com/evolite/dejaview/issues"
+
+[tool.hatch.version]
+path = "dejaview/__init__.py"
+
+[tool.ruff]
+line-length = 120
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "SIM", "RUF", "PL"]
+ignore = ["PLR0913", "PLR2004", "PLR0912"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
